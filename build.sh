@@ -24,4 +24,5 @@ if [ "${1:-}" = "serve" ]; then
 fi
 
 python3 scripts/fetch_github.py || echo "warn: GitHub refresh failed, using committed data"
+python3 scripts/fetch_steam.py || echo "warn: Steam refresh failed, using committed data"
 hugo --gc --minify ${1:+--baseURL "$1"}

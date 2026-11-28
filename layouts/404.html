@@ -1,0 +1,10 @@
+{{ define "main" }}
+<section class="wrap notfound">
+  <div>
+    <img src="{{ site.Params.avatar | relURL }}" alt="Perry the Platypus" width="144" height="144">
+    <h1 class="shout">404</h1>
+    <p class="lede">Doofenshmirtz deleted this page. Perry's on it.</p>
+    <a class="btn btn--accent" href="{{ site.Home.RelPermalink }}">Back home →</a>
+  </div>
+</section>
+{{ end }}

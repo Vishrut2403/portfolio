@@ -35,6 +35,7 @@ def repos():
     return {r["name"]: {
         "url": r["html_url"], "description": r["description"] or "", "language": r["language"] or "",
         "stars": r["stargazers_count"], "homepage": r["homepage"] or "", "fork": r["fork"], "topics": r["topics"],
+        "pushed": r["pushed_at"],
     } for r in api(f"users/{USER}/repos?per_page=100&type=owner")}
 
 

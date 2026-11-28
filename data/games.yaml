@@ -1,0 +1,18 @@
+# "Player 1" favourites shelf, in order. Covers: Steam library art in static/games/ (Minecraft isn't on Steam: drawn in CSS).
+- title: "Minecraft"
+  tile: minecraft
+  line: "Still on it, even after my SSD corrupted my 6-year-old Hardcore world."
+- title: "Red Dead Redemption 2"
+  covers: [rdr2]
+  hours: "~250 h"
+  line: "Can't get enough of the open world."
+- title: "God of War + Ragnarök"
+  covers: [gow-2018, gow-ragnarok]
+  hours: "~400 h"
+  line: "Almost 400 hours in, and the combat system has held me by the neck."
+- title: "Days Gone"
+  covers: [days-gone]
+  line: "Gonna play it till I get a sequel."
+- title: "Assassin's Creed: Origins, Odyssey, Valhalla"
+  covers: [ac-odyssey, ac-origins, ac-valhalla]   # first = front of the stack
+  line: "Now hear me out, I think they are good games, no not you Valhalla."

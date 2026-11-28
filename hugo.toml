@@ -7,11 +7,11 @@ disableKinds = ["taxonomy", "term", "RSS", "sitemap"]
 [params]
   name = "Vishrut Sachan"
   handle = "Vishrut2403"
-  tagline = "Graphics & systems engineer. 3D artist. Emulator tinkerer."
+  tagline = "I play a lot of games, fix the software they run on, and render things in Blender."
   github = "https://github.com/Vishrut2403"
   avatar = "avatar.webp"
   resume = "assets/docs/VishrutSachan_Resume.pdf"
-  description = "Portfolio of Vishrut Sachan: C++/CUDA graphics, emulator and open source work (RPCS3, PrismLauncher, PCSX2, Blender), plus a gallery of Blender renders."
+  description = "Vishrut Sachan: gamer, emulator and Blender contributor, graphics programmer and 3D artist. Projects, open source, what I'm playing, and a gallery of Blender renders."
 
 [markup.goldmark.renderer]
   unsafe = true

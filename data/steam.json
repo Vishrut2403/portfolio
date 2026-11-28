@@ -1,0 +1,29 @@
+{
+ "updated": "2026-11-28",
+ "recent": [
+  {
+   "name": "God of War Ragnarök",
+   "appid": "2322010",
+   "hours_2wk": 4.8,
+   "hours_total": 229.0
+  },
+  {
+   "name": "Red Dead Redemption 2",
+   "appid": "1174180",
+   "hours_2wk": 2.0,
+   "hours_total": 5.7
+  },
+  {
+   "name": "Clair Obscur: Expedition 33",
+   "appid": "1903340",
+   "hours_2wk": 0.9,
+   "hours_total": 0.9
+  },
+  {
+   "name": "Assassin's Creed Valhalla",
+   "appid": "2208920",
+   "hours_2wk": 0.5,
+   "hours_total": 100.0
+  }
+ ]
+}

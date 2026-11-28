@@ -1,0 +1,3 @@
+{{- /* Resume link with a content hash, so browsers and the CDN fetch the new PDF as soon as it changes. */ -}}
+{{- $p := site.Params.resume -}}
+{{- return printf "%s?v=%s" ($p | relURL) (substr (md5 (readFile (path.Join "static" $p))) 0 8) -}}

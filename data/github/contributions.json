@@ -1,10 +1,16 @@
 {
- "updated": "2026-10-31",
+ "updated": "2026-11-28",
  "repos": [
   {
    "name": "PCSX2/pcsx2",
    "url": "https://github.com/PCSX2/pcsx2",
    "prs": [
+    {
+     "title": "Qt: Preserve portable mode when restarting after AppImage updates",
+     "url": "https://github.com/PCSX2/pcsx2/pull/15147",
+     "number": "15147",
+     "date": "2026-11-26"
+    },
     {
      "title": "ImGui: Add visual vibration intensity indicator to OSD",
      "url": "https://github.com/PCSX2/pcsx2/pull/14230",
@@ -20,9 +26,87 @@
    ]
   },
   {
+   "name": "blender/blender",
+   "url": "https://projects.blender.org/blender/blender",
+   "prs": [
+    {
+     "title": "Fix #114252: VSE: Hard split of a meta strip leaves an empty tail",
+     "url": "https://projects.blender.org/blender/blender/pulls/167010",
+     "number": "167010",
+     "date": "2026-11-23"
+    },
+    {
+     "title": "Fix #158256: VSE: Switch View node always uses its first input",
+     "url": "https://projects.blender.org/blender/blender/pulls/166371",
+     "number": "166371",
+     "date": "2026-11-23"
+    },
+    {
+     "title": "Fix #158457: VSE: Retiming keys can be used when they are hidden",
+     "url": "https://projects.blender.org/blender/blender/pulls/165635",
+     "number": "165635",
+     "date": "2026-11-06"
+    },
+    {
+     "title": "Fix #165314: VSE: Cache not invalidated when changing tracking settings",
+     "url": "https://projects.blender.org/blender/blender/pulls/165462",
+     "number": "165462",
+     "date": "2026-11-06"
+    },
+    {
+     "title": "Fix #158765: VSE: move_to_meta does not update the meta strip render",
+     "url": "https://projects.blender.org/blender/blender/pulls/165207",
+     "number": "165207",
+     "date": "2026-11-06"
+    },
+    {
+     "title": "Fix #164348: VSE: Retiming speed label disappears at left view edge",
+     "url": "https://projects.blender.org/blender/blender/pulls/165088",
+     "number": "165088",
+     "date": "2026-11-06"
+    },
+    {
+     "title": "Fix #164353: VSE: Strip duration label can show a wrong value",
+     "url": "https://projects.blender.org/blender/blender/pulls/165018",
+     "number": "165018",
+     "date": "2026-11-06"
+    },
+    {
+     "title": "Fix #162197: Compositor: Dither stays after turning off backdrop",
+     "url": "https://projects.blender.org/blender/blender/pulls/164711",
+     "number": "164711",
+     "date": "2026-10-21"
+    },
+    {
+     "title": "Fix #164359: VSE: Clear Offset does not update attached transitions",
+     "url": "https://projects.blender.org/blender/blender/pulls/164936",
+     "number": "164936",
+     "date": "2026-10-09"
+    },
+    {
+     "title": "Fix #161596: VSE: Animated color and text strips not updating",
+     "url": "https://projects.blender.org/blender/blender/pulls/164862",
+     "number": "164862",
+     "date": "2026-10-08"
+    },
+    {
+     "title": "Fix #158472: Node Editor: Sidebar missing in some old files",
+     "url": "https://projects.blender.org/blender/blender/pulls/164790",
+     "number": "164790",
+     "date": "2026-10-07"
+    }
+   ]
+  },
+  {
    "name": "PrismLauncher/PrismLauncher",
    "url": "https://github.com/PrismLauncher/PrismLauncher",
    "prs": [
+    {
+     "title": "Hide toolbar separator when the cat is disabled",
+     "url": "https://github.com/PrismLauncher/PrismLauncher/pull/6476",
+     "number": "6476",
+     "date": "2026-11-16"
+    },
     {
      "title": "Update tree scrollbar when toggling resource columns",
      "url": "https://github.com/PrismLauncher/PrismLauncher/pull/6365",
@@ -224,36 +308,6 @@
    ]
   },
   {
-   "name": "blender/blender",
-   "url": "https://projects.blender.org/blender/blender",
-   "prs": [
-    {
-     "title": "Fix #162197: Compositor: Dither stays after turning off backdrop",
-     "url": "https://projects.blender.org/blender/blender/pulls/164711",
-     "number": "164711",
-     "date": "2026-10-21"
-    },
-    {
-     "title": "Fix #164359: VSE: Clear Offset does not update attached transitions",
-     "url": "https://projects.blender.org/blender/blender/pulls/164936",
-     "number": "164936",
-     "date": "2026-10-09"
-    },
-    {
-     "title": "Fix #161596: VSE: Animated color and text strips not updating",
-     "url": "https://projects.blender.org/blender/blender/pulls/164862",
-     "number": "164862",
-     "date": "2026-10-08"
-    },
-    {
-     "title": "Fix #158472: Node Editor: Sidebar missing in some old files",
-     "url": "https://projects.blender.org/blender/blender/pulls/164790",
-     "number": "164790",
-     "date": "2026-10-07"
-    }
-   ]
-  },
-  {
    "name": "BlueMap-Minecraft/BlueMap",
    "url": "https://github.com/BlueMap-Minecraft/BlueMap",
    "prs": [
@@ -316,5 +370,5 @@
    "commit_url": "https://github.com/fish-shell/fish-shell/commit/411a432"
   }
  ],
- "total": 41
+ "total": 50
 }

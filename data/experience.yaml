@@ -10,8 +10,9 @@
 
 - title: "Blender Head"
   org: "VARISE, MIT Manipal"
+  note: "Blender Head Aug 2025 – Sep 2026"   # shown after the org link, unlinked
   orgHref: "https://github.com/Project-V-ARISE"
-  date: "Mar 2024 – Present"
+  date: "Mar 2024 – Sep 2026"   # time at VARISE
   details:
     - "Led the end-to-end 3D and VR pipeline for two production projects, an ASD treatment tool and a VR simulator."
     - "Team placed Top 8 of ~2,000 at the XR Creator Hackathon (Nov 2024 – Mar 2025)."

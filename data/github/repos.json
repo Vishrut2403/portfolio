@@ -17,7 +17,8 @@
    "nlp",
    "record-linkage",
    "transformers"
-  ]
+  ],
+  "pushed": "2026-10-08T10:42:09Z"
  },
  "aptos-dr-grading": {
   "url": "https://github.com/Vishrut2403/aptos-dr-grading",
@@ -26,7 +27,8 @@
   "stars": 1,
   "homepage": "",
   "fork": false,
-  "topics": []
+  "topics": [],
+  "pushed": "2026-11-13T06:35:41Z"
  },
  "blender-agent": {
   "url": "https://github.com/Vishrut2403/blender-agent",
@@ -35,7 +37,8 @@
   "stars": 0,
   "homepage": "",
   "fork": false,
-  "topics": []
+  "topics": [],
+  "pushed": "2026-04-08T10:54:45Z"
  },
  "blendiff": {
   "url": "https://github.com/Vishrut2403/blendiff",
@@ -44,7 +47,8 @@
   "stars": 3,
   "homepage": "",
   "fork": false,
-  "topics": []
+  "topics": [],
+  "pushed": "2026-11-13T17:58:41Z"
  },
  "BlueMap": {
   "url": "https://github.com/Vishrut2403/BlueMap",
@@ -53,7 +57,8 @@
   "stars": 0,
   "homepage": "https://bluecolo.red/bluemap",
   "fork": true,
-  "topics": []
+  "topics": [],
+  "pushed": "2026-10-19T03:23:49Z"
  },
  "DeskLLM": {
   "url": "https://github.com/Vishrut2403/DeskLLM",
@@ -62,7 +67,8 @@
   "stars": 0,
   "homepage": "",
   "fork": false,
-  "topics": []
+  "topics": [],
+  "pushed": "2026-01-24T15:35:13Z"
  },
  "fastfetch": {
   "url": "https://github.com/Vishrut2403/fastfetch",
@@ -71,7 +77,8 @@
   "stars": 0,
   "homepage": "",
   "fork": true,
-  "topics": []
+  "topics": [],
+  "pushed": "2026-04-13T21:35:02Z"
  },
  "fish-shell": {
   "url": "https://github.com/Vishrut2403/fish-shell",
@@ -80,7 +87,8 @@
   "stars": 0,
   "homepage": "https://fishshell.com",
   "fork": true,
-  "topics": []
+  "topics": [],
+  "pushed": "2026-07-04T11:32:11Z"
  },
  "GameVault": {
   "url": "https://github.com/Vishrut2403/GameVault",
@@ -102,7 +110,8 @@
    "retroarch",
    "steam",
    "typescript"
-  ]
+  ],
+  "pushed": "2026-11-01T10:29:25Z"
  },
  "gba-rs": {
   "url": "https://github.com/Vishrut2403/gba-rs",
@@ -111,7 +120,8 @@
   "stars": 0,
   "homepage": "",
   "fork": false,
-  "topics": []
+  "topics": [],
+  "pushed": "2026-08-14T06:41:14Z"
  },
  "mc-client": {
   "url": "https://github.com/Vishrut2403/mc-client",
@@ -120,7 +130,8 @@
   "stars": 0,
   "homepage": "",
   "fork": false,
-  "topics": []
+  "topics": [],
+  "pushed": "2026-10-01T07:33:29Z"
  },
  "pcsx2": {
   "url": "https://github.com/Vishrut2403/pcsx2",
@@ -129,7 +140,18 @@
   "stars": 0,
   "homepage": "https://pcsx2.net",
   "fork": true,
-  "topics": []
+  "topics": [],
+  "pushed": "2026-11-01T13:35:28Z"
+ },
+ "portfolio": {
+  "url": "https://github.com/Vishrut2403/portfolio",
+  "description": "",
+  "language": "CSS",
+  "stars": 0,
+  "homepage": "",
+  "fork": false,
+  "topics": [],
+  "pushed": "2026-11-21T14:34:59Z"
  },
  "PrismLauncher": {
   "url": "https://github.com/Vishrut2403/PrismLauncher",
@@ -138,7 +160,8 @@
   "stars": 0,
   "homepage": "https://prismlauncher.org",
   "fork": true,
-  "topics": []
+  "topics": [],
+  "pushed": "2026-11-16T12:10:21Z"
  },
  "Ray-Tracing-Engine": {
   "url": "https://github.com/Vishrut2403/Ray-Tracing-Engine",
@@ -147,7 +170,8 @@
   "stars": 5,
   "homepage": "",
   "fork": false,
-  "topics": []
+  "topics": [],
+  "pushed": "2026-11-01T14:38:06Z"
  },
  "RenderNet": {
   "url": "https://github.com/Vishrut2403/RenderNet",
@@ -156,7 +180,8 @@
   "stars": 1,
   "homepage": "",
   "fork": false,
-  "topics": []
+  "topics": [],
+  "pushed": "2026-09-17T18:09:04Z"
  },
  "rpcs3": {
   "url": "https://github.com/Vishrut2403/rpcs3",
@@ -165,7 +190,8 @@
   "stars": 0,
   "homepage": "https://rpcs3.net/",
   "fork": true,
-  "topics": []
+  "topics": [],
+  "pushed": "2026-11-04T04:54:49Z"
  },
  "tessera": {
   "url": "https://github.com/Vishrut2403/tessera",
@@ -174,7 +200,8 @@
   "stars": 1,
   "homepage": "",
   "fork": false,
-  "topics": []
+  "topics": [],
+  "pushed": "2026-10-26T18:13:27Z"
  },
  "Vishrut2403": {
   "url": "https://github.com/Vishrut2403/Vishrut2403",
@@ -183,7 +210,8 @@
   "stars": 0,
   "homepage": "",
   "fork": false,
-  "topics": []
+  "topics": [],
+  "pushed": "2026-11-28T07:20:19Z"
  },
  "WasmEdge": {
   "url": "https://github.com/Vishrut2403/WasmEdge",
@@ -192,7 +220,8 @@
   "stars": 0,
   "homepage": "https://WasmEdge.org",
   "fork": true,
-  "topics": []
+  "topics": [],
+  "pushed": "2026-05-17T03:26:21Z"
  },
  "xerxes": {
   "url": "https://github.com/Vishrut2403/xerxes",
@@ -201,6 +230,7 @@
   "stars": 0,
   "homepage": "",
   "fork": true,
-  "topics": []
+  "topics": [],
+  "pushed": "2026-10-15T13:30:02Z"
  }
 }

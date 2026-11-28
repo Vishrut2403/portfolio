@@ -96,6 +96,23 @@ document.fonts?.ready.then(syncClamps);
 syncClamps();
 syncFolds();
 
+// Easter egg: Konami code (↑↑↓↓←→←→ B A) summons Perry
+const konami = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"];
+let kpos = 0;
+document.addEventListener("keydown", (e) => {
+  const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+  kpos = key === konami[kpos] ? kpos + 1 : key === konami[0] ? 1 : 0;
+  if (kpos < konami.length) return;
+  kpos = 0;
+  if ($(".toast")) return;
+  const t = document.createElement("div");
+  t.className = "toast";
+  t.setAttribute("role", "status");
+  t.innerHTML = `<img src="${$(".brand__avatar").src}" alt=""><span><b>Achievement unlocked</b>Agent P: you found the secret.</span>`;
+  document.body.append(t);
+  setTimeout(() => t.remove(), 5000);
+});
+
 // Copy buttons
 $$(".copy-btn").forEach((b) => b.addEventListener("click", async () => {
   try { await navigator.clipboard.writeText(b.dataset.copy); } catch (e) { return; }
