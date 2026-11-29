@@ -621,7 +621,6 @@ b, strong { font-weight: 700; }
   }
   .project__desc { --clamp-h: 3.3em; }   /* ~2 lines */
   .bullets { --clamp-h: 5em; }           /* ~3 lines */
-  .prose .clamp { --clamp-h: 6.8em; }    /* ~4 lines */
   .skills.clamp { --clamp-h: 9em; }      /* ~first category */
   .graph__scroll.clamp:not(.is-open) { --clamp-h: 0px; -webkit-mask-image: none; mask-image: none; }
   .clamp-toggle { display: inline-flex; margin-top: 0.55rem; }
