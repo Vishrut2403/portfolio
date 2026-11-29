@@ -145,7 +145,7 @@
     {{ range $p := hugo.Data.projects }}
     {{ $r := index ($gh.repos | default dict) .repo }}
     <article class="card card--link project{{ if .featured }} project--featured{{ end }}">
-      {{ with .renders }}{{ $dir := printf "projects/%s" $p.repo }}
+      {{ if .featured }}{{ with .shots }}{{ $dir := printf "projects/%s" $p.repo }}
       {{/* renders made with this project; open in the site lightbox (data-gallery keeps them together) */}}
       <div class="project__media" data-gallery>
         {{ range $i, $r := . }}
@@ -159,11 +159,21 @@
         </div>
         <p class="project__caption">Rendered with this engine · click to enlarge</p>
       </div>
-      {{ end }}
+      {{ end }}{{ else }}{{ with .shots }}{{ $dir := printf "projects/%s" $p.repo }}
+      {{/* other projects: first image as a cover; the rest only open in the lightbox */}}
+      <div class="project__cover" data-gallery>
+        {{ range $i, $s := . }}
+        <button type="button" class="tile" data-full="{{ printf "%s/%s.webp" $dir $s.file | relURL }}" data-title="{{ $s.title }}" data-sub="{{ $p.title }}">
+          {{ if eq $i 0 }}<img src="{{ printf "%s/%s.thumb.webp" $dir $s.file | relURL }}" alt="" width="720" height="450" loading="lazy" decoding="async">{{ end }}
+          <span class="tile__label">{{ $s.title }}</span>
+          {{ if and (eq $i 0) (gt (len $p.shots) 1) }}<span class="project__count">+{{ sub (len $p.shots) 1 }}</span>{{ end }}
+        </button>
+        {{ end }}
+      </div>
+      {{ end }}{{ end }}
       <div class="project__body">
         <div class="project__head">
           <h3>{{ if .featured }}<span class="project__flag">Featured</span>{{ end }}<a class="stretched" href="{{ with $r }}{{ .url }}{{ else }}{{ site.Params.github }}/{{ $p.repo }}{{ end }}" target="_blank" rel="noopener">{{ .title }}</a></h3>
-          {{ with $r }}{{ if .stars }}<span class="mono-tag">★ {{ .stars }}</span>{{ end }}{{ end }}
         </div>
         <p class="project__desc clamp">{{ .description }}</p>
         <button type="button" class="clamp-toggle" aria-expanded="false" hidden>More ↓</button>

@@ -320,6 +320,7 @@ b, strong { font-weight: 700; }
 .bullets li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 0.55rem; height: 0.55rem; background: var(--c); border: 2px solid var(--line); }
 
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.4rem; }
+.cards--projects { grid-auto-rows: 1fr; }   /* every project card the same height */
 .cards--oss { grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); margin-top: 1.4rem; }   /* rows stretch: equal heights */
 .oss--shadow { grid-column: 1 / -1; }
 .oss--shadow .pr-list { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); column-gap: 1.6rem; }
@@ -352,6 +353,14 @@ b, strong { font-weight: 700; }
 .project__thumb .tile__label { display: none; }
 .project__caption { font-family: var(--mono); font-size: 0.7rem; text-transform: uppercase; }
 .project--featured .project__nums { margin-top: 0.2rem; }
+/* regular project cards: cover image, the rest reachable through the lightbox */
+.project__cover { position: relative; z-index: 2; }
+.project__cover .tile:not(:first-child) { display: none; }
+.project__cover img { aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+.project__count {
+  position: absolute; right: 0.5rem; top: 0.5rem; padding: 0.05rem 0.4rem;
+  font-family: var(--mono); font-size: 0.72rem; font-weight: 700; color: var(--on-color); background: var(--yellow); border: 2px solid var(--line);
+}
 .project--featured h3 { font-size: 1.6rem; }
 .project--featured .project__desc { font-size: 1rem; }
 .project__nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.7rem; }
@@ -377,6 +386,7 @@ b, strong { font-weight: 700; }
 .swipe-hint { display: none; }
 
 /* ---------- open source ---------- */
+.graph { margin-bottom: 1.6rem; }   /* room before the swipe hint below it */
 .graph__head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.8rem; font-family: var(--mono); font-size: 0.82rem; }
 .graph__scroll { overflow-x: auto; }
 .graph__svg { min-width: 720px; width: 100%; height: auto; }
@@ -588,7 +598,7 @@ b, strong { font-weight: 700; }
   .band { padding-block: 3rem; }
   .cta { font-size: 0.9rem; }
   /* swipe rows for projects + open source: one card at a time instead of a very long column */
-  .swipe-hint { display: block; margin: -0.6rem 0 0.7rem; font-family: var(--mono); font-size: 0.72rem; font-weight: 700; text-transform: uppercase; }
+  .swipe-hint { display: block; margin: 0 0 0.7rem; font-family: var(--mono); font-size: 0.72rem; font-weight: 700; text-transform: uppercase; }
   .swipe {
     display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
     margin-inline: calc(-1 * clamp(1rem, 4vw, 2.5rem));
@@ -597,6 +607,7 @@ b, strong { font-weight: 700; }
   }
   .swipe > * { flex: 0 0 84%; min-width: 0; scroll-snap-align: start; }   /* flex: grid % auto-columns mis-sized the first card */
   .swipe { align-items: flex-start; }   /* expanding one card doesn't stretch its neighbours */
+  .cards--projects.swipe { align-items: stretch; }   /* projects: keep every card the same height */
   /* collapsible descriptions */
   .clamp:not(.is-open):not(.is-short) {
     max-height: var(--clamp-h, 6em); overflow: hidden;
