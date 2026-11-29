@@ -171,7 +171,8 @@
         {{ $prev := "" }}
         {{ range $i, $w := .weeks }}
           {{ $m := (time (index $w 0).date).Format "Jan" }}
-          {{ if and (ne $m $prev) (lt $i (sub (len $cal.weeks) 2)) }}<text class="graph__label" x="{{ add 30 (mul $i 14) }}" y="10">{{ $m }}</text>{{ end }}
+          {{/* label a month only where it spans 3+ columns, so a 1-week sliver (e.g. the first week) doesn't collide with the next label */}}
+          {{ if and (ne $m $prev) (lt $i (sub (len $cal.weeks) 2)) }}{{ if eq $m ((time (index (index $cal.weeks (add $i 2)) 0).date).Format "Jan") }}<text class="graph__label" x="{{ add 30 (mul $i 14) }}" y="10">{{ $m }}</text>{{ end }}{{ end }}
           {{ $prev = $m }}
           {{ range $w }}<rect class="lv{{ .level }}" x="{{ add 30 (mul $i 14) }}" y="{{ add 18 (mul .weekday 14) }}" width="11" height="11"><title>{{ .count }} on {{ .date }}</title></rect>{{ end }}
         {{ end }}
