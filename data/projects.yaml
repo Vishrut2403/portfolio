@@ -1,7 +1,10 @@
 # Order + copy are curated here; stars and language are pulled live from data/github/repos.json.
 - repo: "Ray-Tracing-Engine"
   title: "Ray Tracing Engine"
-  description: "Physically-based renderer in C++ with OpenMP CPU and CUDA backends sharing one shading model: path tracing, BDPT with full MIS, progressive photon mapping and ReSTIR DI+GI. GGX microfacet BSDF with VNDF sampling and Kulla–Conty energy compensation, HDR environment sampling, and an Owen-scrambled sampler for bit-reproducible renders."
+  points:
+    - "A path tracer I wrote in C++ that runs on both CPU and CUDA."
+    - "Four ways to render a scene: path tracing, BDPT, photon mapping and ReSTIR."
+    - "Every image on this card came out of it."
   shots:   # images in static/projects/<repo>/ (first = main/cover image)
     - { file: caustics, title: "Caustics (BDPT)" }
     - { file: hdr, title: "HDR environment" }
@@ -16,7 +19,9 @@
     - { file: dashboard, title: "Dashboard: each machine and the frame it holds" }
     - { file: upload, title: "Upload form" }
     - { file: approval, title: "Test frame waiting for approval" }
-  description: "Self-hosted Blender render farm. Lease-based scheduling on SQLite transactions prevents double renders and reclaims a dead worker's frames within 30 s; start-time fair queueing and adaptive batching sized by each machine's median frame time."
+  points:
+    - "A render farm for a shared PC: drop a .blend in the browser, get frames back."
+    - "Splits jobs across machines and picks up where it left off after a power cut."
   tags: ["Node.js", "Express", "SQLite", "Blender CLI"]
 - repo: "blendiff"
   title: "BlenDiff"
@@ -25,7 +30,9 @@
     - { file: geometry, title: "Geometry change detected" }
     - { file: diff, title: "Diff results" }
     - { file: merge, title: "Three-way merge" }
-  description: "Semantic diff and three-way merge for .blend files across 16 scene domains. On Blender Extensions with 300+ downloads and 600+ tests; a content-addressed store cut snapshot history 15× (24.6 → 1.6 MB) and parse time 17× (280 → 17 ms)."
+  points:
+    - "Git-style diff and merge for Blender scenes: see exactly what changed between versions."
+    - "On Blender Extensions, {downloads} downloads and counting."   # filled in at build time
   tags: ["Python", "Blender API", "Diff / Merge"]
 - repo: "tessera"
   title: "tessera"
@@ -33,7 +40,9 @@
     - { file: crash, title: "A driver crashes; the supervisor revokes and restarts it" }
     - { file: result, title: "4 of 4 checks passed, across 1 crash" }
     - { file: boot, title: "Early boot" }
-  description: "Heap-free, capability-based RISC-V microkernel in Rust. Drivers and the filesystem run unprivileged and a supervisor restarts crashed ones; bisected a 38% IPC regression (1136 → 722 instructions per round trip). 276 tests across 19 bootable images."
+  points:
+    - "A tiny RISC-V microkernel in Rust that boots in QEMU."
+    - "Drivers live outside the kernel, so when one crashes it just gets restarted."
   tags: ["Rust", "RISC-V", "Microkernel", "OS"]
 - repo: "GameVault"
   title: "GameVault"
@@ -41,11 +50,15 @@
     - { file: analytics, title: "Analytics dashboard" }
     - { file: wishlist, title: "Wishlist" }
     - { file: recommendations, title: "Recommendations" }
-  description: "Steam library analytics with HowLongToBeat estimates, activity heatmaps and price-per-hour, plus 0/1-knapsack budget recommendations and a backlog planner that projects finish dates from your last 30 days of play."
+  points:
+    - "A dashboard for my Steam library: playtime, heatmaps and price per hour."
+    - "Tells me what's worth buying on sale and how long my backlog will take."
   tags: ["TypeScript", "React", "Prisma", "PostgreSQL"]
 - repo: "AmazonML26"
   title: "Amazon ML Challenge 2026"
   shots:
     - { file: results, title: "Results and pipeline" }
-  description: "Top 5% of 10,000+ teams (0.987 macro F0.5). Matched 10M noisy multilingual records to 1.73M businesses: 98.5% pair recall from rare-token blocking and embedding search, then LightGBM + multilingual-e5 cross-encoders over 63.2M candidate pairs."
+  points:
+    - "Matched 10 million messy business records across three sources."
+    - "Team of two, top 5% of 10,000+ teams."
   tags: ["Python", "NLP", "LightGBM", "Transformers"]

@@ -329,6 +329,7 @@ b, strong { font-weight: 700; }
 .project__head h3 a { text-decoration: none; }
 .project__head h3 a:hover { text-decoration: underline; }
 .project__desc { font-size: 0.92rem; flex: 1; }
+ul.project__desc { align-content: start; }   /* points stack at the top; tags stay at the bottom */
 .project__body { display: flex; flex-direction: column; gap: 0.7rem; flex: 1; }
 /* whole card clickable via the title link; the More button sits above it */
 .project { position: relative; }

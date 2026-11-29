@@ -56,7 +56,7 @@
     <h2 class="section__title">About</h2>
     <div class="card prose">
       <p>Hey, I'm <strong>Vishrut</strong>. I play a lot of games, and a lot of my code ends up in the software I play them on: the <strong>RPCS3</strong> and <strong>PCSX2</strong> emulators, the <strong>PrismLauncher</strong> Minecraft launcher, and lately <strong>Blender</strong>, where I keep fixing the video editor.</p>
-      <p>The rest of the time I write graphics and systems code (path tracers in C++/CUDA, a RISC-V microkernel in Rust) and make the renders further down. Until Sep 2026 I was Blender Head at <a href="https://github.com/Project-V-ARISE" target="_blank" rel="noopener">VARISE</a>.</p>
+      <p>The rest of the time I write graphics and systems code (path tracers in C++/CUDA, a RISC-V microkernel in Rust) and make the renders further down. Until Sep 2026 I was Blender Head at <a href="https://varise.in/" target="_blank" rel="noopener">VARISE</a>.</p>
       <p>Hometown Kanpur, currently studying Computer and Communication Engineering at <strong>MIT Manipal</strong>. Online I'm usually Perry. No backstory: I just started using it one day and it stuck. The formal version of all this lives in my <a href="{{ partial "resume-url.html" . }}" target="_blank" rel="noopener">résumé</a>.</p>
     </div>
   </div>
@@ -115,7 +115,8 @@
         <div class="project__head">
           <h3>{{ if .featured }}<span class="project__flag">Featured</span>{{ end }}<a class="stretched" href="{{ with $r }}{{ .url }}{{ else }}{{ site.Params.github }}/{{ $p.repo }}{{ end }}" target="_blank" rel="noopener">{{ .title }}</a></h3>
         </div>
-        <p class="project__desc clamp">{{ .description }}</p>
+        {{ $ext := index (hugo.Data.github.extensions | default dict) $p.repo }}
+        <ul class="project__desc bullets clamp">{{ range .points }}{{ $t := . }}{{ with $ext }}{{ $t = replace $t "{downloads}" (string .downloads) }}{{ end }}<li>{{ $t }}</li>{{ end }}</ul>
         <button type="button" class="clamp-toggle" aria-expanded="false" hidden>More ↓</button>
         {{ with .highlights }}
         <div class="project__nums">

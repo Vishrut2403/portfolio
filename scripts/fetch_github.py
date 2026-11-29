@@ -5,10 +5,13 @@ Token: $GITHUB_TOKEN, else `gh auth token`. Any fetch that fails keeps the
 previously committed JSON, so the site always builds.
 """
 import json, os, re, subprocess, sys, urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 USER = "Vishrut2403"
 CONTRIB_MD = f"repos/{USER}/{USER}/contents/docs/contributions.md"
+EXTENSIONS = {"blendiff": "https://extensions.blender.org/add-ons/blendiff/"}   # repo -> Blender Extensions page
+UA = {"User-Agent": "portfolio-build (+https://notvishrut.me)"}
 OUT = Path(__file__).resolve().parent.parent / "data" / "github"
 
 
@@ -75,6 +78,51 @@ def parse_contributions(md):
     return out
 
 
+def fetch(url):
+    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=20) as r:
+        return r.read().decode("utf-8", "replace")
+
+
+def pr_score(url):
+    """Rough size of a PR: changed lines + 20 per review comment. 0 if it can't be fetched."""
+    try:
+        if "projects.blender.org" in url:
+            n = url.rstrip("/").split("/")[-1]
+            j = json.loads(fetch(f"https://projects.blender.org/api/v1/repos/blender/blender/pulls/{n}"))
+            lines, talk = j.get("additions", 0) + j.get("deletions", 0), j.get("comments", 0)
+            if not lines:   # older Blender PRs report 0; count the diff instead
+                lines = sum(1 for l in fetch(url + ".diff").splitlines() if l[:1] in "+-" and l[:3] not in ("+++", "---"))
+        else:
+            owner, repo, _, n = url.split("github.com/")[1].split("/")[:4]
+            j = api(f"repos/{owner}/{repo}/pulls/{n}")
+            lines, talk = j["additions"] + j["deletions"], j["comments"] + j["review_comments"]
+        return lines + 20 * talk
+    except Exception as e:
+        print(f"warn: score {url}: {e}", file=sys.stderr)
+        return 0
+
+
+def score_prs(c):
+    """Order each repo's PRs biggest first, so new PRs land in a sensible place without hand-ranking.
+    data/oss_ranking.yaml still overrides this for the PRs it lists."""
+    prs = [p for r in c["repos"] for p in r["prs"]]
+    with ThreadPoolExecutor(8) as pool:
+        for p, sc in zip(prs, pool.map(pr_score, [p["url"] for p in prs])):
+            p["score"] = sc
+    for r in c["repos"]:
+        r["prs"].sort(key=lambda p: -p["score"])
+    return c
+
+
+def parse_downloads(page):
+    text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", page))
+    return int(re.search(r"Downloads ([\d,]+)", text)[1].replace(",", ""))
+
+
+def extensions():
+    return {repo: {"url": url, "downloads": parse_downloads(fetch(url))} for repo, url in EXTENSIONS.items()}
+
+
 def save(name, fn):
     try:
         data = fn()
@@ -99,6 +147,7 @@ def _check():
     assert p["updated"] == "2026-10-31" and p["total"] == 1
     assert p["repos"][0]["prs"][0]["number"] == "18965"
     assert p["shadow"][0]["repo"] == "fish-shell/fish-shell" and p["shadow"][0]["commit"] == "411a432"
+    assert parse_downloads('<dt>Downloads</dt>\n  <dd>1,440</dd><dt>Size</dt>') == 1440
 
 
 if __name__ == "__main__":
@@ -106,4 +155,5 @@ if __name__ == "__main__":
     if "--check" not in sys.argv:
         save("repos", repos)
         save("calendar", calendar)
-        save("contributions", lambda: parse_contributions(api(CONTRIB_MD, raw=True)))
+        save("contributions", lambda: score_prs(parse_contributions(api(CONTRIB_MD, raw=True))))
+        save("extensions", extensions)

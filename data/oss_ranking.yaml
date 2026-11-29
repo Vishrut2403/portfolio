@@ -1,29 +1,9 @@
-# Open Source ordering, most significant first. The PR list itself is regenerated daily from
-# contributions.md; this file only decides order (repo cards, and PRs within them).
-# PRs not listed here (e.g. newly merged ones) appear after the ranked ones, newest first.
+# Top picks, always shown first in their repo cards (most significant first).
+# Everything else, including newly merged PRs, is ordered automatically by size
+# (changed lines + review comments), fetched on every build by scripts/fetch_github.py.
 - url: https://github.com/RPCS3/rpcs3/pull/18546
 - url: https://github.com/PrismLauncher/PrismLauncher/pull/5827
 - url: https://github.com/RPCS3/rpcs3/pull/18571
 - url: https://github.com/PrismLauncher/PrismLauncher/pull/5845
 - url: https://github.com/RPCS3/rpcs3/pull/19630
 - url: https://projects.blender.org/blender/blender/pulls/164862
-- url: https://github.com/RPCS3/rpcs3/pull/18683          # multi-game ISO follow-up: cache bypass regression
-- url: https://github.com/RPCS3/rpcs3/pull/18965          # trophy list sorting
-- url: https://github.com/PrismLauncher/PrismLauncher/pull/5894   # instgroups migration (follow-up to #5827)
-- url: https://github.com/PrismLauncher/PrismLauncher/pull/5881   # persistent global playtime
-- url: https://projects.blender.org/blender/blender/pulls/165462  # VSE cache vs tracking settings (depsgraph)
-- url: https://projects.blender.org/blender/blender/pulls/166371  # stereo Switch View node
-- url: https://github.com/PrismLauncher/PrismLauncher/pull/6202   # natives in symlinked instances (libarchive)
-- url: https://github.com/PrismLauncher/PrismLauncher/pull/5707   # crash from stale signal connections
-- url: https://github.com/PCSX2/pcsx2/pull/14230          # vibration intensity OSD
-- url: https://projects.blender.org/blender/blender/pulls/165635  # hidden retiming keys still clickable
-- url: https://projects.blender.org/blender/blender/pulls/167010  # meta strip hard split
-- url: https://github.com/PrismLauncher/PrismLauncher/pull/6159   # Java meta parse (auto download was broken)
-- url: https://github.com/PrismLauncher/PrismLauncher/pull/5870   # instance directory picker (follow-up)
-- url: https://github.com/PrismLauncher/PrismLauncher/pull/6142   # Launch As submenu
-- url: https://github.com/PrismLauncher/PrismLauncher/pull/5816   # shortcuts survive renames
-- url: https://github.com/PrismLauncher/PrismLauncher/pull/6149   # world import progress
-- url: https://github.com/RPCS3/rpcs3/pull/18693          # multi-game ISO icons (follow-up)
-- url: https://projects.blender.org/blender/blender/pulls/164711  # compositor dither
-- url: https://projects.blender.org/blender/blender/pulls/164790  # node editor sidebar in old files
-- url: https://github.com/BlueMap-Minecraft/BlueMap/pull/892      # z-fighting on waterlogged blocks
