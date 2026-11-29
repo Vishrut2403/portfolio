@@ -11,7 +11,7 @@
  },
  {
   "id": "2d-animations/2d-metaballs-001",
-  "title": "2D Metaballs 001",
+  "title": "2D Metaballs 2",
   "category": "2D Animations",
   "thumb": "renders/2d-animations/2d-metaballs-001.thumb.webp",
   "full": "renders/2d-animations/2d-metaballs-001.webp",
@@ -31,7 +31,7 @@
  },
  {
   "id": "abstract-design/abstarct-animation-012",
-  "title": "Abstarct Animation 012",
+  "title": "Abstract Animation 012",
   "category": "Abstract Design",
   "thumb": "renders/abstract-design/abstarct-animation-012.thumb.webp",
   "full": "renders/abstract-design/abstarct-animation-012.webp",
@@ -231,7 +231,7 @@
  },
  {
   "id": "abstract-design/abstractglass-4k-60",
-  "title": "AbstractGlass",
+  "title": "Abstract Glass",
   "category": "Abstract Design",
   "thumb": "renders/abstract-design/abstractglass-4k-60.thumb.webp",
   "full": "renders/abstract-design/abstractglass-4k-60.webp",
@@ -281,7 +281,7 @@
  },
  {
   "id": "abstract-design/venom-carnage",
-  "title": "Venom+Carnage",
+  "title": "Venom + Carnage",
   "category": "Abstract Design",
   "thumb": "renders/abstract-design/venom-carnage.thumb.webp",
   "full": "renders/abstract-design/venom-carnage.webp",
@@ -431,7 +431,7 @@
  },
  {
   "id": "donut/donut-cupcakes-4k",
-  "title": "DOnut Cupcakes",
+  "title": "Donut Cupcakes",
   "category": "Donut",
   "thumb": "renders/donut/donut-cupcakes-4k.thumb.webp",
   "full": "renders/donut/donut-cupcakes-4k.webp",
@@ -481,7 +481,7 @@
  },
  {
   "id": "environmental-design/rockyriver-4k-60fps",
-  "title": "RockyRiver",
+  "title": "Rocky River",
   "category": "Environmental Design",
   "thumb": "renders/environmental-design/rockyriver-4k-60fps.thumb.webp",
   "full": "renders/environmental-design/rockyriver-4k-60fps.webp",
@@ -551,7 +551,7 @@
  },
  {
   "id": "environmental-design/moon-rise-4k-1",
-  "title": "Moon Rise 1",
+  "title": "Moon Rise 2",
   "category": "Environmental Design",
   "thumb": "renders/environmental-design/moon-rise-4k-1.thumb.webp",
   "full": "renders/environmental-design/moon-rise-4k-1.webp",
@@ -601,7 +601,7 @@
  },
  {
   "id": "ice-cream/ice-cream-002",
-  "title": "Ice Cream.002",
+  "title": "Ice Cream 3",
   "category": "Ice-Cream",
   "thumb": "renders/ice-cream/ice-cream-002.thumb.webp",
   "full": "renders/ice-cream/ice-cream-002.webp",
@@ -611,7 +611,7 @@
  },
  {
   "id": "ice-cream/ice-cream-003",
-  "title": "Ice Cream.003",
+  "title": "Ice Cream 4",
   "category": "Ice-Cream",
   "thumb": "renders/ice-cream/ice-cream-003.thumb.webp",
   "full": "renders/ice-cream/ice-cream-003.webp",
@@ -631,7 +631,7 @@
  },
  {
   "id": "ice-cream/ice-cream-001",
-  "title": "Ice cream.001",
+  "title": "Ice Cream 2",
   "category": "Ice-Cream",
   "thumb": "renders/ice-cream/ice-cream-001.thumb.webp",
   "full": "renders/ice-cream/ice-cream-001.webp",
@@ -641,7 +641,7 @@
  },
  {
   "id": "illusions/circleillusion-60",
-  "title": "CircleIllusion",
+  "title": "Circle Illusion",
   "category": "Illusions",
   "thumb": "renders/illusions/circleillusion-60.thumb.webp",
   "full": "renders/illusions/circleillusion-60.webp",
@@ -671,7 +671,7 @@
  },
  {
   "id": "illusions/impossibletriangle",
-  "title": "ImpossibleTriangle",
+  "title": "Impossible Triangle",
   "category": "Illusions",
   "thumb": "renders/illusions/impossibletriangle.thumb.webp",
   "full": "renders/illusions/impossibletriangle.webp",
@@ -691,7 +691,7 @@
  },
  {
   "id": "illusions/loaing-bar-illusion-001",
-  "title": "Loaing Bar Illusion 001",
+  "title": "Loading Bar Illusion",
   "category": "Illusions",
   "thumb": "renders/illusions/loaing-bar-illusion-001.thumb.webp",
   "full": "renders/illusions/loaing-bar-illusion-001.webp",
@@ -711,7 +711,7 @@
  },
  {
   "id": "illusions/spirals-001",
-  "title": "Spirals 001",
+  "title": "Spirals",
   "category": "Illusions",
   "thumb": "renders/illusions/spirals-001.thumb.webp",
   "full": "renders/illusions/spirals-001.webp",
@@ -741,7 +741,7 @@
  },
  {
   "id": "illusions/text-illusion1",
-  "title": "Text Illusion1",
+  "title": "Text Illusion 2",
   "category": "Illusions",
   "thumb": "renders/illusions/text-illusion1.thumb.webp",
   "full": "renders/illusions/text-illusion1.webp",
@@ -801,7 +801,7 @@
  },
  {
   "id": "motion-tracks/red-dead-redemption-2/rdr-2-motion-track-mask",
-  "title": "RDR 2 Motion Track Mask",
+  "title": "RDR2 Motion Track Mask",
   "category": "Motion Tracks",
   "thumb": "renders/motion-tracks/red-dead-redemption-2/rdr-2-motion-track-mask.thumb.webp",
   "full": "renders/motion-tracks/red-dead-redemption-2/rdr-2-motion-track-mask.webp",
@@ -851,7 +851,7 @@
  },
  {
   "id": "music-visualizer/ripplingkeyboard-lorn-anvil",
-  "title": "RipplingKeyboard LORN - ANVIL",
+  "title": "Rippling Keyboard (LORN - Anvil)",
   "category": "Music Visualizer",
   "thumb": "renders/music-visualizer/ripplingkeyboard-lorn-anvil.thumb.webp",
   "full": "renders/music-visualizer/ripplingkeyboard-lorn-anvil.webp",
@@ -901,7 +901,7 @@
  },
  {
   "id": "others/concentric-circles",
-  "title": "Concentric circles",
+  "title": "Concentric Circles",
   "category": "Others",
   "thumb": "renders/others/concentric-circles.thumb.webp",
   "full": "renders/others/concentric-circles.webp",
@@ -921,7 +921,7 @@
  },
  {
   "id": "others/droctopus-4k-60",
-  "title": "DrOctopus",
+  "title": "Dr Octopus",
   "category": "Others",
   "thumb": "renders/others/droctopus-4k-60.thumb.webp",
   "full": "renders/others/droctopus-4k-60.webp",
@@ -971,7 +971,7 @@
  },
  {
   "id": "others/mography-style-animation",
-  "title": "MoGraphy Style Animation",
+  "title": "Mograph Style Animation",
   "category": "Others",
   "thumb": "renders/others/mography-style-animation.thumb.webp",
   "full": "renders/others/mography-style-animation.webp",
@@ -1001,7 +1001,7 @@
  },
  {
   "id": "others/pixelart",
-  "title": "PixelArt",
+  "title": "Pixel Art",
   "category": "Others",
   "thumb": "renders/others/pixelart.thumb.webp",
   "full": "renders/others/pixelart.webp",
@@ -1051,7 +1051,7 @@
  },
  {
   "id": "others/pfp",
-  "title": "pfp",
+  "title": "PFP",
   "category": "Others",
   "thumb": "renders/others/pfp.thumb.webp",
   "full": "renders/others/pfp.webp",
@@ -1101,7 +1101,7 @@
  },
  {
   "id": "others/blackhole-4k",
-  "title": "BlackHole",
+  "title": "Black Hole",
   "category": "Others",
   "thumb": "renders/others/blackhole-4k.thumb.webp",
   "full": "renders/others/blackhole-4k.webp",
@@ -1121,7 +1121,7 @@
  },
  {
   "id": "others/chessboard-4k",
-  "title": "ChessBoard",
+  "title": "Chessboard",
   "category": "Others",
   "thumb": "renders/others/chessboard-4k.thumb.webp",
   "full": "renders/others/chessboard-4k.webp",
@@ -1181,7 +1181,7 @@
  },
  {
   "id": "others/lowpoly-cottage-4k",
-  "title": "LowPoly Cottage",
+  "title": "Low Poly Cottage",
   "category": "Others",
   "thumb": "renders/others/lowpoly-cottage-4k.thumb.webp",
   "full": "renders/others/lowpoly-cottage-4k.webp",
@@ -1191,7 +1191,7 @@
  },
  {
   "id": "others/mography-style-animation-4k-1",
-  "title": "MoGraphy Style Animation 1",
+  "title": "Mograph Style Animation 2",
   "category": "Others",
   "thumb": "renders/others/mography-style-animation-4k-1.thumb.webp",
   "full": "renders/others/mography-style-animation-4k-1.webp",
@@ -1201,7 +1201,7 @@
  },
  {
   "id": "others/paint-animation1",
-  "title": "Paint Animation1",
+  "title": "Paint Animation 2",
   "category": "Others",
   "thumb": "renders/others/paint-animation1.thumb.webp",
   "full": "renders/others/paint-animation1.webp",
@@ -1281,7 +1281,7 @@
  },
  {
   "id": "satisfying-animation/loop-wallpaper",
-  "title": "Loop wallpaper",
+  "title": "Loop Wallpaper",
   "category": "Satisfying Animation",
   "thumb": "renders/satisfying-animation/loop-wallpaper.thumb.webp",
   "full": "renders/satisfying-animation/loop-wallpaper.webp",
@@ -1301,7 +1301,7 @@
  },
  {
   "id": "satisfying-animation/satisanim-004-60",
-  "title": "SatisAnim 004",
+  "title": "Satisfying Animation 004",
   "category": "Satisfying Animation",
   "thumb": "renders/satisfying-animation/satisanim-004-60.thumb.webp",
   "full": "renders/satisfying-animation/satisanim-004-60.webp",
@@ -1311,7 +1311,7 @@
  },
  {
   "id": "satisfying-animation/satisclothanim-001-60",
-  "title": "SatisClothAnim 001",
+  "title": "Satisfying Cloth Animation 2",
   "category": "Satisfying Animation",
   "thumb": "renders/satisfying-animation/satisclothanim-001-60.thumb.webp",
   "full": "renders/satisfying-animation/satisclothanim-001-60.webp",
@@ -1321,7 +1321,7 @@
  },
  {
   "id": "satisfying-animation/satisclothanim-002-60",
-  "title": "SatisClothAnim 002",
+  "title": "Satisfying Cloth Animation 3",
   "category": "Satisfying Animation",
   "thumb": "renders/satisfying-animation/satisclothanim-002-60.thumb.webp",
   "full": "renders/satisfying-animation/satisclothanim-002-60.webp",
@@ -1331,7 +1331,7 @@
  },
  {
   "id": "satisfying-animation/satisclothanim-60",
-  "title": "SatisClothAnim",
+  "title": "Satisfying Cloth Animation",
   "category": "Satisfying Animation",
   "thumb": "renders/satisfying-animation/satisclothanim-60.thumb.webp",
   "full": "renders/satisfying-animation/satisclothanim-60.webp",
@@ -1341,7 +1341,7 @@
  },
  {
   "id": "satisfying-animation/satis-dynam-4k",
-  "title": "Satis Dynam",
+  "title": "Satisfying Dynamics",
   "category": "Satisfying Animation",
   "thumb": "renders/satisfying-animation/satis-dynam-4k.thumb.webp",
   "full": "renders/satisfying-animation/satis-dynam-4k.webp",
@@ -1461,7 +1461,7 @@
  },
  {
   "id": "simulations/2d-particles-4k",
-  "title": "2D particles",
+  "title": "2D Particles",
   "category": "Simulations",
   "thumb": "renders/simulations/2d-particles-4k.thumb.webp",
   "full": "renders/simulations/2d-particles-4k.webp",
@@ -1591,7 +1591,7 @@
  },
  {
   "id": "simulations/firekatana-4k-60",
-  "title": "FireKatana",
+  "title": "Fire Katana",
   "category": "Simulations",
   "thumb": "renders/simulations/firekatana-4k-60.thumb.webp",
   "full": "renders/simulations/firekatana-4k-60.webp",
@@ -1611,7 +1611,7 @@
  },
  {
   "id": "simulations/fluidparticles",
-  "title": "FluidParticles",
+  "title": "Fluid Particles",
   "category": "Simulations",
   "thumb": "renders/simulations/fluidparticles.thumb.webp",
   "full": "renders/simulations/fluidparticles.webp",
@@ -1651,7 +1651,7 @@
  },
  {
   "id": "simulations/ironmould-4k",
-  "title": "IronMould",
+  "title": "Iron Mould",
   "category": "Simulations",
   "thumb": "renders/simulations/ironmould-4k.thumb.webp",
   "full": "renders/simulations/ironmould-4k.webp",
@@ -1731,7 +1731,7 @@
  },
  {
   "id": "simulations/newton-s-craddle",
-  "title": "Newton's Craddle",
+  "title": "Newton's Cradle",
   "category": "Simulations",
   "thumb": "renders/simulations/newton-s-craddle.thumb.webp",
   "full": "renders/simulations/newton-s-craddle.webp",
@@ -1791,7 +1791,7 @@
  },
  {
   "id": "simulations/rocketlaunch",
-  "title": "RocketLaunch",
+  "title": "Rocket Launch",
   "category": "Simulations",
   "thumb": "renders/simulations/rocketlaunch.thumb.webp",
   "full": "renders/simulations/rocketlaunch.webp",
@@ -1831,7 +1831,7 @@
  },
  {
   "id": "simulations/smokemandance",
-  "title": "SmokeManDance",
+  "title": "Smoke Man Dance",
   "category": "Simulations",
   "thumb": "renders/simulations/smokemandance.thumb.webp",
   "full": "renders/simulations/smokemandance.webp",
@@ -1871,7 +1871,7 @@
  },
  {
   "id": "simulations/lava-simulation1",
-  "title": "Lava Simulation1",
+  "title": "Lava Simulation 2",
   "category": "Simulations",
   "thumb": "renders/simulations/lava-simulation1.thumb.webp",
   "full": "renders/simulations/lava-simulation1.webp",
@@ -2071,7 +2071,7 @@
  },
  {
   "id": "text-renders/cinematic-movie-tex-4k-1",
-  "title": "Cinematic Movie Tex 1",
+  "title": "Cinematic Movie Text",
   "category": "Text Renders",
   "thumb": "renders/text-renders/cinematic-movie-tex-4k-1.thumb.webp",
   "full": "renders/text-renders/cinematic-movie-tex-4k-1.webp",

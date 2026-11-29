@@ -17,6 +17,52 @@ SKIP_DIRS = {"BL_proxy", "Sprites", "Procedural_ASCII_Art"}  # proxies + a third
 SKIP_NAMES = re.compile(r"original footage|texture", re.I)   # raw footage / texture maps, not renders
 IMG_EXT, VID_EXT = {".png", ".jpg", ".jpeg"}, {".mp4"}
 MAX_VIDEO_SEC = 30
+# Titles that the filename rules can't get right (typos, Blender .001 suffixes, run-together words).
+TITLE_FIXES = {
+    "Abstarct Animation 012": "Abstract Animation 012",
+    "DOnut Cupcakes": "Donut Cupcakes",
+    "Loaing Bar Illusion 001": "Loading Bar Illusion",
+    "Newton's Craddle": "Newton's Cradle",
+    "Cinematic Movie Tex 1": "Cinematic Movie Text",
+    "MoGraphy Style Animation": "Mograph Style Animation",
+    "MoGraphy Style Animation 1": "Mograph Style Animation 2",
+    "Ice Cream": "Ice Cream",
+    "Ice cream.001": "Ice Cream 2",
+    "Ice Cream.002": "Ice Cream 3",
+    "Ice Cream.003": "Ice Cream 4",
+    "Lava Simulation1": "Lava Simulation 2",
+    "Paint Animation1": "Paint Animation 2",
+    "Text Illusion1": "Text Illusion 2",
+    "Moon Rise 1": "Moon Rise 2",
+    "2D Metaballs 001": "2D Metaballs 2",
+    "Spirals 001": "Spirals",
+    "AbstractGlass": "Abstract Glass",
+    "BlackHole": "Black Hole",
+    "ChessBoard": "Chessboard",
+    "CircleIllusion": "Circle Illusion",
+    "DrOctopus": "Dr Octopus",
+    "FireKatana": "Fire Katana",
+    "FluidParticles": "Fluid Particles",
+    "ImpossibleTriangle": "Impossible Triangle",
+    "IronMould": "Iron Mould",
+    "LowPoly Cottage": "Low Poly Cottage",
+    "PixelArt": "Pixel Art",
+    "RockyRiver": "Rocky River",
+    "RocketLaunch": "Rocket Launch",
+    "SmokeManDance": "Smoke Man Dance",
+    "SatisClothAnim": "Satisfying Cloth Animation",
+    "SatisClothAnim 001": "Satisfying Cloth Animation 2",
+    "SatisClothAnim 002": "Satisfying Cloth Animation 3",
+    "SatisAnim 004": "Satisfying Animation 004",
+    "Satis Dynam": "Satisfying Dynamics",
+    "RipplingKeyboard LORN - ANVIL": "Rippling Keyboard (LORN - Anvil)",
+    "RDR 2 Motion Track Mask": "RDR2 Motion Track Mask",
+    "Venom+Carnage": "Venom + Carnage",
+    "2D particles": "2D Particles",
+    "Loop wallpaper": "Loop Wallpaper",
+    "Concentric circles": "Concentric Circles",
+    "pfp": "PFP"
+}
 TOKENS = re.compile(r"[_ ]?(4k|8k|60fps|60|tp)(?=[_ .]|$)", re.I)
 
 
@@ -97,7 +143,7 @@ def collect():
             if is_vid and poster:
                 used.add(k)
             items.append({
-                "src": f, "poster_src": poster, "is_vid": is_vid, "title": title,
+                "src": f, "poster_src": poster, "is_vid": is_vid, "title": TITLE_FIXES.get(title, title),
                 "category": pretty(cat), "base": "/".join(filter(None, [slug(cat), slug(sub), slug(f.stem)])),
             })
     return items
