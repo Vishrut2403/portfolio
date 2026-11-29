@@ -342,7 +342,16 @@ b, strong { font-weight: 700; }
   background: var(--pink); color: var(--on-color); border: 2px solid var(--line);
 }
 /* featured project: full-width row, highlight numbers beside the text */
-.project--featured { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 1.6rem; align-items: center; padding: 1.6rem; }
+.project--featured { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 1.8rem; align-items: start; padding: 1.6rem; }
+/* renders made with the featured project; sit above the card's stretched link so they stay clickable */
+.project__media { position: relative; z-index: 2; display: grid; gap: 0.7rem; }
+.project__shot img { aspect-ratio: 1; }
+.project__thumbs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.6rem; }
+.project__thumb { box-shadow: 3px 3px 0 var(--line); }
+.project__thumb img { aspect-ratio: 1; }
+.project__thumb .tile__label { display: none; }
+.project__caption { font-family: var(--mono); font-size: 0.7rem; text-transform: uppercase; }
+.project--featured .project__nums { margin-top: 0.2rem; }
 .project--featured h3 { font-size: 1.6rem; }
 .project--featured .project__desc { font-size: 1rem; }
 .project__nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.7rem; }

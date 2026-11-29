@@ -145,9 +145,19 @@
     {{ range $p := hugo.Data.projects }}
     {{ $r := index ($gh.repos | default dict) .repo }}
     <article class="card card--link project{{ if .featured }} project--featured{{ end }}">
-      {{ with .highlights }}
-      <div class="project__nums">
-        {{ range . }}<div class="project__num"><b>{{ .value }}</b><span>{{ .label }}</span></div>{{ end }}
+      {{ with .renders }}{{ $dir := printf "projects/%s" $p.repo }}
+      {{/* renders made with this project; open in the site lightbox (data-gallery keeps them together) */}}
+      <div class="project__media" data-gallery>
+        {{ range $i, $r := . }}
+        <button type="button" class="tile {{ if eq $i 0 }}project__shot{{ else }}project__thumb{{ end }}"
+          data-full="{{ printf "%s/%s.webp" $dir $r.file | relURL }}" data-title="{{ $r.title }}" data-sub="Rendered with {{ $p.title }}">
+          <img src="{{ printf "%s/%s.%s" $dir $r.file (cond (eq $i 0) "webp" "thumb.webp") | relURL }}" alt="" loading="lazy" decoding="async">
+          <span class="tile__label">{{ $r.title }}</span>
+        </button>
+        {{ if eq $i 0 }}<div class="project__thumbs">{{ end }}
+        {{ end }}
+        </div>
+        <p class="project__caption">Rendered with this engine · click to enlarge</p>
       </div>
       {{ end }}
       <div class="project__body">
@@ -157,6 +167,11 @@
         </div>
         <p class="project__desc clamp">{{ .description }}</p>
         <button type="button" class="clamp-toggle" aria-expanded="false" hidden>More ↓</button>
+        {{ with .highlights }}
+        <div class="project__nums">
+          {{ range . }}<div class="project__num"><b>{{ .value }}</b><span>{{ .label }}</span></div>{{ end }}
+        </div>
+        {{ end }}
         <ul class="pills pills--small">{{ range .tags }}<li class="pill">{{ . }}</li>{{ end }}</ul>
       </div>
     </article>

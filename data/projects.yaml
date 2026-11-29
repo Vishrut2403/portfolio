@@ -3,6 +3,12 @@
   title: "Ray Tracing Engine"
   featured: true   # full-width card with highlight numbers
   description: "Physically-based renderer in C++ with OpenMP CPU and CUDA backends sharing one shading model: path tracing, BDPT with full MIS, progressive photon mapping and ReSTIR DI+GI. GGX microfacet BSDF with VNDF sampling and Kulla–Conty energy compensation, HDR environment sampling, and an Owen-scrambled sampler for bit-reproducible renders."
+  renders:   # made with this engine; files in static/projects/Ray-Tracing-Engine/ (first = main image)
+    - { file: caustics, title: "Caustics (BDPT)" }
+    - { file: hdr, title: "HDR environment" }
+    - { file: sss, title: "Subsurface scattering" }
+    - { file: glass, title: "Glass and metal" }
+    - { file: cornell, title: "Cornell box" }
   highlights:
     - { value: "4", label: "integrators" }
     - { value: "707", label: "test checks" }

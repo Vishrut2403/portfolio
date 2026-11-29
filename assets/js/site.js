@@ -143,7 +143,7 @@ function show(i) {
 document.addEventListener("click", (e) => {
   const t = e.target.closest(".tile");
   if (!t) return;
-  tiles = $$(".tile", t.parentElement).filter((x) => !x.hidden);
+  tiles = $$(".tile", t.closest("[data-gallery]") || t.parentElement).filter((x) => !x.hidden);
   show(tiles.indexOf(t));
   box.showModal();
 });
