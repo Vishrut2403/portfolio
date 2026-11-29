@@ -66,7 +66,7 @@
   <div class="split__side" id="skills">
     <h2 class="section__title">Skills</h2>
     <div class="card">
-      <div class="skills clamp">
+      <div class="skills clamp" data-match="#about .split__main .card">
         {{ range hugo.Data.skills }}
         <div class="skills__group">
           <h3 class="skills__cat">{{ .category }}</h3>
@@ -77,63 +77,6 @@
       <button type="button" class="clamp-toggle" aria-expanded="false" hidden>More ↓</button>
     </div>
   </div>
-</div>
-</section>
-
-<section id="player1" class="band band--green">
-<div class="wrap reveal">
-  <h2 class="section__title">Player 1</h2>
-  <p class="lede">Outside of studies, it's pretty much this. Find me on Steam as <a href="https://steamcommunity.com/profiles/76561198973267321/" target="_blank" rel="noopener">vishydaperry</a>.</p>
-
-  {{/* latest pushed own repo = "currently building" */}}
-  {{ $latest := "" }}{{ $latestAt := "" }}
-  {{ range $name, $r := ($gh.repos | default dict) }}
-    {{ if and (not $r.fork) (not (in (slice "portfolio" "Vishrut2403" "mc-client") $name)) (gt ($r.pushed | default "") $latestAt) }}{{ $latest = $name }}{{ $latestAt = $r.pushed }}{{ end }}
-  {{ end }}
-  {{ $steam := hugo.Data.steam }}
-  <div class="p1">
-    {{ with $steam.recent }}
-    {{ $max := 0.1 }}{{ range . }}{{ if gt .hours_2wk $max }}{{ $max = .hours_2wk }}{{ end }}{{ end }}
-    <div class="card p1__recent">
-      <h3 class="eyebrow">Last 2 weeks on Steam</h3>
-      <ul class="bars">
-        {{ range . }}
-        <li class="bar">
-          <span class="bar__name">{{ .name }}</span>
-          <span class="bar__track"><span class="bar__fill" style="width: {{ math.Max 4 (div (mul .hours_2wk 100) $max) }}%"></span></span>
-          <span class="bar__hours">{{ .hours_2wk }} h</span>
-        </li>
-        {{ end }}
-      </ul>
-      <p class="muted p1__note">Refreshed daily from my Steam profile{{ with $steam.updated }} · {{ . }}{{ end }}</p>
-    </div>
-    {{ end }}
-    <div class="p1__now">
-      {{ with index ($steam.recent | default slice) 0 }}<div class="now now--play"><span class="eyebrow">Playing</span><b>{{ .name }}</b></div>{{ end }}
-      {{ with $latest }}{{ $r := index $gh.repos . }}{{ $p := index (where hugo.Data.projects "repo" .) 0 }}
-      <a class="now now--build" href="{{ $r.url }}" target="_blank" rel="noopener"><span class="eyebrow">Building</span><b>{{ with $p }}{{ .title }}{{ else }}{{ $latest }}{{ end }}</b></a>{{ end }}
-    </div>
-  </div>
-
-  <h3 class="shelf__title">All-time favourites</h3>
-  <p class="swipe-hint" aria-hidden="true">Swipe →</p>
-  <ol class="shelf swipe">
-    {{ range $i, $g := hugo.Data.games }}
-    <li class="game">
-      <span class="game__rank">#{{ add $i 1 }}</span>
-      {{ with .hours }}<span class="game__hours">{{ . }}</span>{{ end }}
-      {{ if eq .tile "minecraft" }}
-      <div class="game__art game__art--mc" role="img" aria-label="Minecraft"><span>Minecraft</span></div>
-      {{ else }}
-      <div class="game__art covers--{{ len .covers }}">
-        {{ range .covers }}<img src="{{ printf "games/%s.webp" . | relURL }}" alt="" width="300" height="450" loading="lazy" decoding="async">{{ end }}
-      </div>
-      {{ end }}
-      <h4 class="game__name">{{ .title }}</h4>
-      <p class="game__line">{{ .line }}</p>
-    </li>
-    {{ end }}
-  </ol>
 </div>
 </section>
 
@@ -295,6 +238,63 @@
   <h2 class="section__title section__title--sub">Education</h2>
   <ol class="timeline">
     {{ range $e := hugo.Data.education }}{{ partial "tl-item" (dict "e" $e) }}{{ end }}
+  </ol>
+</div>
+</section>
+
+<section id="player1" class="band band--green">
+<div class="wrap reveal">
+  <h2 class="section__title">Player 1</h2>
+  <p class="lede">Outside of studies, it's pretty much this. Find me on Steam as <a href="https://steamcommunity.com/profiles/76561198973267321/" target="_blank" rel="noopener">vishydaperry</a>.</p>
+
+  {{/* latest pushed own repo = "currently building" */}}
+  {{ $latest := "" }}{{ $latestAt := "" }}
+  {{ range $name, $r := ($gh.repos | default dict) }}
+    {{ if and (not $r.fork) (not (in (slice "portfolio" "Vishrut2403" "mc-client") $name)) (gt ($r.pushed | default "") $latestAt) }}{{ $latest = $name }}{{ $latestAt = $r.pushed }}{{ end }}
+  {{ end }}
+  {{ $steam := hugo.Data.steam }}
+  <div class="p1">
+    {{ with $steam.recent }}
+    {{ $max := 0.1 }}{{ range . }}{{ if gt .hours_2wk $max }}{{ $max = .hours_2wk }}{{ end }}{{ end }}
+    <div class="card p1__recent">
+      <h3 class="eyebrow">Last 2 weeks on Steam</h3>
+      <ul class="bars">
+        {{ range . }}
+        <li class="bar">
+          <span class="bar__name">{{ .name }}</span>
+          <span class="bar__track"><span class="bar__fill" style="width: {{ math.Max 4 (div (mul .hours_2wk 100) $max) }}%"></span></span>
+          <span class="bar__hours">{{ .hours_2wk }} h</span>
+        </li>
+        {{ end }}
+      </ul>
+      <p class="muted p1__note">Refreshed daily from my Steam profile{{ with $steam.updated }} · {{ . }}{{ end }}</p>
+    </div>
+    {{ end }}
+    <div class="p1__now">
+      {{ with index ($steam.recent | default slice) 0 }}<div class="now now--play"><span class="eyebrow">Playing</span><b>{{ .name }}</b></div>{{ end }}
+      {{ with $latest }}{{ $r := index $gh.repos . }}{{ $p := index (where hugo.Data.projects "repo" .) 0 }}
+      <a class="now now--build" href="{{ $r.url }}" target="_blank" rel="noopener"><span class="eyebrow">Building</span><b>{{ with $p }}{{ .title }}{{ else }}{{ $latest }}{{ end }}</b></a>{{ end }}
+    </div>
+  </div>
+
+  <h3 class="shelf__title">All-time favourites</h3>
+  <p class="swipe-hint" aria-hidden="true">Swipe →</p>
+  <ol class="shelf swipe">
+    {{ range $i, $g := hugo.Data.games }}
+    <li class="game">
+      <span class="game__rank">#{{ add $i 1 }}</span>
+      {{ with .hours }}<span class="game__hours">{{ . }}</span>{{ end }}
+      {{ if eq .tile "minecraft" }}
+      <div class="game__art game__art--mc" role="img" aria-label="Minecraft"><span>Minecraft</span></div>
+      {{ else }}
+      <div class="game__art covers--{{ len .covers }}">
+        {{ range .covers }}<img src="{{ printf "games/%s.webp" . | relURL }}" alt="" width="300" height="450" loading="lazy" decoding="async">{{ end }}
+      </div>
+      {{ end }}
+      <h4 class="game__name">{{ .title }}</h4>
+      <p class="game__line">{{ .line }}</p>
+    </li>
+    {{ end }}
   </ol>
 </div>
 </section>

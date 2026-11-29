@@ -63,7 +63,14 @@ function syncClamps() {
     const btn = c.nextElementSibling;
     if (!btn?.classList.contains("clamp-toggle") || c.classList.contains("is-open")) return;
     c.classList.remove("is-short");
-    const short = !phone.matches || c.scrollHeight <= c.clientHeight + 2;
+    // data-match: on desktop, clamp to the height of another card (Skills → About)
+    const target = !phone.matches && c.dataset.match && $(c.dataset.match);
+    if (target) {
+      btn.hidden = false;
+      const card = c.closest(".card"), extras = card.offsetHeight - c.offsetHeight;
+      c.style.setProperty("--clamp-h", `${Math.max(0, target.offsetHeight - extras)}px`);
+    } else c.style.removeProperty("--clamp-h");
+    const short = !(phone.matches || target) || c.scrollHeight <= c.clientHeight + 2;
     c.classList.toggle("is-short", short);
     btn.hidden = short;
   });
@@ -92,6 +99,7 @@ $$(".fold-toggle").forEach((b) => b.addEventListener("click", (e) => {
   syncFolds();
 }));
 phone.addEventListener("change", () => { syncClamps(); syncFolds(); });
+addEventListener("resize", syncClamps);
 document.fonts?.ready.then(syncClamps);
 syncClamps();
 syncFolds();

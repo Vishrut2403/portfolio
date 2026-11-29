@@ -256,6 +256,7 @@ b, strong { font-weight: 700; }
   background: var(--side); color: var(--text); --muted: #bcb9ac;
   box-shadow: inset 0 8px 0 var(--band);
 }
+.band[class="band"] + .band[class="band"] { border-top: var(--bw) solid var(--line); }   /* two cream bands in a row */
 .band--ink {
   --text: #f5f0e6; --line: #f5f0e6; --surface: #292923; --muted: #bcb9ac;
   background: #181816; color: var(--text);
@@ -335,7 +336,12 @@ b, strong { font-weight: 700; }
 .project h3 .stretched::after { content: ""; position: absolute; inset: 0; z-index: 1; }
 .project:focus-within { outline: 3px solid var(--blue); outline-offset: 3px; }
 
-/* collapsible long text: phones only (see responsive) */
+/* collapsible long text: phones only (see responsive), except [data-match] clamps, which also apply on desktop */
+.clamp[data-match]:not(.is-open):not(.is-short) {
+  max-height: var(--clamp-h); overflow: hidden;
+  -webkit-mask-image: linear-gradient(#000 75%, transparent); mask-image: linear-gradient(#000 75%, transparent);
+}
+.clamp[data-match] + .clamp-toggle { display: inline-flex; }
 .clamp-toggle { display: none; }
 .project__flag {
   display: inline-block; margin-right: 0.5rem; padding: 0.05rem 0.4rem; vertical-align: 0.2em;
