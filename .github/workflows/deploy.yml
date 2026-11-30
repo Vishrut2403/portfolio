@@ -27,6 +27,8 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: bash build.sh   # baseURL comes from hugo.toml
+      - name: SEO / GEO checks
+        run: python3 scripts/check_seo.py public
       - uses: actions/upload-pages-artifact@v5
         with:
           path: ./public
@@ -39,3 +41,12 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v5
+      # Tell Bing / Yandex (IndexNow) the site changed. Pushes only, not the daily data refresh.
+      - name: Ping IndexNow
+        if: github.event_name == 'push'
+        continue-on-error: true
+        run: |
+          curl -sS -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json; charset=utf-8' \
+            -d '{"host":"notvishrut.me","key":"cffbcf30ac0bc8e4f65e6efdf8b996b4","keyLocation":"https://notvishrut.me/cffbcf30ac0bc8e4f65e6efdf8b996b4.txt",
+                 "urlList":["https://notvishrut.me/","https://notvishrut.me/renders/","https://notvishrut.me/llms.txt"]}' \
+            -w 'IndexNow HTTP %{http_code}\n'

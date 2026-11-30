@@ -1,0 +1,22 @@
+{{- /* sitemap with image entries, so Google Images can find the renders and project screenshots */ -}}
+{{ printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+{{- range .Pages }}{{ if ne .Kind "404" }}
+  <url>
+    <loc>{{ .Permalink }}</loc>
+    <lastmod>{{ now.Format "2006-01-02" }}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>{{ cond .IsHome "1.0" "0.8" }}</priority>
+    {{- if .IsHome }}
+    <image:image><image:loc>{{ site.Params.ogImage | absURL }}</image:loc></image:image>
+    {{- range hugo.Data.projects }}{{ $repo := .repo }}{{ range .shots }}
+    <image:image><image:loc>{{ printf "projects/%s/%s.webp" $repo .file | absURL }}</image:loc></image:image>
+    {{- end }}{{ end }}
+    {{- else if eq .Section "renders" }}
+    {{- range hugo.Data.renders }}
+    <image:image><image:loc>{{ .full | absURL }}</image:loc></image:image>
+    {{- end }}
+    {{- end }}
+  </url>
+{{- end }}{{ end }}
+</urlset>

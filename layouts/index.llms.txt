@@ -1,0 +1,36 @@
+{{- $gh := hugo.Data.github -}}{{- $oss := $gh.contributions -}}
+# {{ site.Params.name }}
+
+> {{ site.Params.description }}
+
+{{ site.Params.tagline }} Hometown Kanpur, studying Computer and Communication Engineering at Manipal Institute of Technology (2023–2027). Online as "Perry" / vishydaperry.
+
+## Links
+- [Website]({{ site.Home.Permalink }})
+- [Résumé (PDF)]({{ site.Params.resume | absURL }})
+- [3D render gallery]({{ "renders/" | absURL }})
+{{- range hugo.Data.contact.channels }}{{ if hasPrefix (.href | default "") "http" }}
+- [{{ .name }}]({{ .href }})
+{{- end }}{{ end }}
+
+## Projects
+{{ range hugo.Data.projects -}}
+{{- $r := index ($gh.repos | default dict) .repo -}}{{- $ext := index ($gh.extensions | default dict) .repo -}}
+- [{{ .title }}]({{ with $r }}{{ .url }}{{ else }}{{ site.Params.github }}/{{ .repo }}{{ end }}): {{ range $i, $pt := .points }}{{ $t := $pt }}{{ with $ext }}{{ $t = replace $t "{downloads}" (string .downloads) }}{{ end }}{{ if $i }} {{ end }}{{ $t }}{{ end }} ({{ delimit .tags ", " }})
+{{ end }}
+## Open source
+{{ with $oss }}{{ .total }} merged pull requests across {{ len .repos }} projects, plus {{ len .shadow }} patches applied upstream by maintainers.
+{{ range .repos }}
+- {{ .name }} ({{ len .prs }} merged): {{ range $i, $p := first 3 .prs }}{{ if $i }}; {{ end }}[{{ $p.title }}]({{ $p.url }}){{ end }}
+{{- end }}{{ end }}
+
+## Experience
+{{ range hugo.Data.experience -}}
+- {{ .title }}, {{ .org }}{{ with .note }} ({{ . }}){{ end }}, {{ .date }}
+{{ end }}
+## Skills
+{{ range hugo.Data.skills -}}
+- {{ .category }}: {{ delimit .items ", " }}
+{{ end }}
+## Outside of work
+Gamer. All-time favourites: {{ range $i, $g := hugo.Data.games }}{{ if $i }}, {{ end }}{{ $g.title }}{{ end }}.

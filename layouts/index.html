@@ -104,7 +104,7 @@
       <div class="project__cover" data-gallery>
         {{ range $i, $s := . }}
         <button type="button" class="tile" data-full="{{ printf "%s/%s.webp" $dir $s.file | relURL }}" data-title="{{ $s.title }}" data-sub="{{ $p.title }}">
-          {{ if eq $i 0 }}<img src="{{ printf "%s/%s.thumb.webp" $dir $s.file | relURL }}" alt="" width="720" height="450" loading="lazy" decoding="async">{{ end }}
+          {{ if eq $i 0 }}<img src="{{ printf "%s/%s.thumb.webp" $dir $s.file | relURL }}" alt="{{ $p.title }}: {{ $s.title }}" width="720" height="450" loading="lazy" decoding="async">{{ end }}
           <span class="tile__label">{{ $s.title }}</span>
           {{ if and (eq $i 0) (gt (len $p.shots) 1) }}<span class="project__count">+{{ sub (len $p.shots) 1 }}</span>{{ end }}
         </button>
@@ -287,7 +287,7 @@
       <div class="game__art game__art--mc" role="img" aria-label="Minecraft"><span>Minecraft</span></div>
       {{ else }}
       <div class="game__art covers--{{ len .covers }}">
-        {{ range .covers }}<img src="{{ printf "games/%s.webp" . | relURL }}" alt="" width="300" height="450" loading="lazy" decoding="async">{{ end }}
+        {{ range .covers }}<img src="{{ printf "games/%s.webp" . | relURL }}" alt="{{ $g.title }} cover art" width="300" height="450" loading="lazy" decoding="async">{{ end }}
       </div>
       {{ end }}
       <h4 class="game__name">{{ .title }}</h4>

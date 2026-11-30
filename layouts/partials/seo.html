@@ -1,0 +1,73 @@
+{{- /* SEO + link previews + structured data. Checked on every deploy by scripts/check_seo.py. */ -}}
+{{- $renders := hugo.Data.renders | default slice -}}
+{{- $oss := hugo.Data.github.contributions -}}
+{{- $title := printf "%s · %s" .Title site.Params.name -}}
+{{- $desc := .Description | default site.Params.description -}}
+{{- if .IsHome -}}
+  {{- $title = printf "%s · %s" site.Params.name site.Params.titleTag -}}
+  {{- with $oss }}{{ $desc = printf "%s (Perry): C++/CUDA graphics programmer from MIT Manipal with %d merged PRs to Blender, RPCS3, PrismLauncher and PCSX2, plus Blender renders." site.Params.name (int .total) }}{{ end -}}
+{{- else if eq .Section "renders" -}}
+  {{- $title = printf "3D Renders · %s" site.Params.name -}}
+  {{- $desc = printf "%d Blender renders by %s: simulations, motion graphics, environments, isometric scenes and VR sets, with stills and looping animations." (len $renders) site.Params.name -}}
+{{- end -}}
+{{- $img := site.Params.ogImage | absURL -}}
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $desc }}">
+<meta name="author" content="{{ site.Params.name }}">
+<link rel="canonical" href="{{ .Permalink }}">
+{{ if eq .Kind "404" }}<meta name="robots" content="noindex">{{ else }}<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">{{ end }}
+<meta name="theme-color" content="#ffd93d">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="{{ "site.webmanifest" | relURL }}">
+
+{{/* link previews (WhatsApp, Discord, LinkedIn, Telegram, X…) */}}
+<meta property="og:type" content="{{ cond .IsHome "profile" "website" }}">
+<meta property="og:site_name" content="{{ site.Params.name }}">
+<meta property="og:locale" content="en_IN">
+{{ if .IsHome }}<meta property="profile:first_name" content="Vishrut">
+<meta property="profile:last_name" content="Sachan">
+<meta property="profile:username" content="{{ site.Params.handle }}">{{ end }}
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:image" content="{{ $img }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Perry the Platypus next to the name {{ site.Params.name }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ $title }}">
+<meta name="twitter:description" content="{{ $desc }}">
+<meta name="twitter:image" content="{{ $img }}">
+<meta name="twitter:image:alt" content="Perry the Platypus next to the name {{ site.Params.name }}">
+<link rel="alternate" type="text/plain" href="{{ "llms.txt" | absURL }}" title="LLM-readable summary">
+
+{{/* structured data for search engines and AI answer engines */}}
+{{- $sameAs := slice -}}
+{{- range hugo.Data.contact.channels }}{{ with .href }}{{ if hasPrefix . "http" }}{{ $sameAs = $sameAs | append . }}{{ end }}{{ end }}{{ end -}}
+{{- $knows := slice -}}
+{{- range hugo.Data.skills }}{{ $knows = $knows | append .items }}{{ end -}}
+{{- $person := dict
+  "@type" "Person"
+  "@id" (printf "%s#person" site.Home.Permalink)
+  "name" site.Params.name
+  "alternateName" (slice "Perry" "vishydaperry" site.Params.handle)
+  "url" site.Home.Permalink
+  "image" ($img)
+  "description" site.Params.description
+  "homeLocation" (dict "@type" "Place" "name" "Kanpur, India")
+  "alumniOf" (dict "@type" "CollegeOrUniversity" "name" "Manipal Institute of Technology")
+  "knowsAbout" $knows
+  "sameAs" $sameAs
+-}}
+{{- $me := dict "@id" (printf "%s#person" site.Home.Permalink) -}}
+{{- $site := dict "@type" "WebSite" "@id" (printf "%s#website" site.Home.Permalink) "name" site.Params.name "url" site.Home.Permalink "inLanguage" "en" "author" $me -}}
+{{- $graph := slice $person $site -}}
+{{- if .IsHome -}}
+  {{- $graph = $graph | append (dict "@type" "ProfilePage" "@id" .Permalink "url" .Permalink "name" $title "description" $desc "mainEntity" $me "isPartOf" (dict "@id" (printf "%s#website" site.Home.Permalink)) "dateModified" (now.Format "2006-01-02")) -}}
+{{- else if eq .Section "renders" -}}
+  {{- $imgs := slice -}}
+  {{- range first 50 $renders }}{{ $imgs = $imgs | append (dict "@type" "ImageObject" "contentUrl" (.full | absURL) "name" .title "creator" $me) }}{{ end -}}
+  {{- $graph = $graph | append (dict "@type" "ImageGallery" "@id" .Permalink "url" .Permalink "name" $title "description" $desc "author" $me "numberOfItems" (len $renders) "image" $imgs) -}}
+  {{- $graph = $graph | append (dict "@type" "BreadcrumbList" "itemListElement" (slice (dict "@type" "ListItem" "position" 1 "name" "Home" "item" site.Home.Permalink) (dict "@type" "ListItem" "position" 2 "name" "3D Renders" "item" .Permalink))) -}}
+{{- end -}}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" $graph | jsonify | safeJS }}</script>

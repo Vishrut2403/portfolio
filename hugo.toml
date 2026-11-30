@@ -2,7 +2,7 @@ baseURL = "https://notvishrut.me/"   # custom domain (GitHub Pages, repo "portfo
 locale = "en-US"
 title = "Vishrut Sachan"
 enableRobotsTXT = true
-disableKinds = ["taxonomy", "term", "RSS", "sitemap"]
+disableKinds = ["taxonomy", "term", "RSS"]
 
 [params]
   name = "Vishrut Sachan"
@@ -10,8 +10,23 @@ disableKinds = ["taxonomy", "term", "RSS", "sitemap"]
   tagline = "I play a lot of games, fix the software they run on, and render things in Blender."
   github = "https://github.com/Vishrut2403"
   avatar = "avatar.webp"
+  titleTag = "Graphics Programmer, Open Source, 3D Artist"   # home <title> suffix (keep title under 60 chars)
+  ogImage = "og.jpg"   # link-preview card (Perry), 1200x630
   resume = "assets/docs/VishrutSachan_Resume.pdf"
   description = "Vishrut Sachan: gamer, emulator and Blender contributor, graphics programmer and 3D artist. Projects, open source, what I'm playing, and a gallery of Blender renders."
+
+# llms.txt: plain-text summary of the site for AI answer engines (GEO)
+[outputFormats.llms]
+  mediaType = "text/plain"
+  baseName = "llms"
+  isPlainText = true
+  notAlternative = true
+
+[outputs]
+  home = ["HTML", "llms"]
+
+[sitemap]
+  changeFreq = "weekly"
 
 [markup.goldmark.renderer]
   unsafe = true
